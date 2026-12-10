@@ -158,10 +158,15 @@
     cards.forEach((card) => io.observe(card.querySelector('.reel-video')));
   }
 
-  // Reveal floating WhatsApp pill cleanly after hero scroll
+  // Reveal floating WhatsApp pill cleanly after hero scroll, hide near closing CTA
+  const closingSection = document.getElementById('contact');
   function onScroll() {
     if (!floatingWa) return;
-    floatingWa.classList.toggle('is-visible', window.scrollY > 360);
+    const pastHero = window.scrollY > 360;
+    const nearFooter = closingSection
+      ? closingSection.getBoundingClientRect().top < window.innerHeight * 0.78
+      : false;
+    floatingWa.classList.toggle('is-visible', pastHero && !nearFooter);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

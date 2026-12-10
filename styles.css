@@ -37,6 +37,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -50,7 +51,7 @@ body {
   line-height: 1.6;
   background-color: var(--bg);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -784,7 +785,7 @@ footer {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 680px;
+  max-width: 780px;
 }
 
 .mascot-emblem {
@@ -809,6 +810,7 @@ footer {
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.035em;
+  text-wrap: balance;
   color: var(--ink);
   margin-bottom: 18px;
 }
@@ -944,10 +946,27 @@ footer {
 
   .header-inner {
     height: 64px;
+    gap: 12px;
   }
 
-  .btn-subtle span {
-    display: inline;
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-subtle {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
   }
 
   .hero-metrics {
