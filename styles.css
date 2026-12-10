@@ -1,7 +1,5 @@
 /* ==========================================================================
-   STUDIOLESS — v2 Japanese Washi Gallery & Editorial Minimalism
-   Zero dark-mode neon-glow SaaS clichés.
-   Warm Washi Paper (#F4F3EE), Deep Sumi Ink (#0B0B0A), Surgical Lime (#A8FF00)
+   STUDIOLESS — v3 Japanese Washi Gallery + Flagship Cinema Video Cards
    ========================================================================== */
 
 :root {
@@ -68,7 +66,6 @@ button {
   cursor: pointer;
 }
 
-/* Tactile Japanese Washi Paper Grain */
 .paper-grain {
   position: fixed;
   inset: 0;
@@ -93,15 +90,15 @@ footer {
 }
 
 /* ==========================================================================
-   Topbar — Slim, Unobtrusive Gallery Header
+   Topbar
    ========================================================================== */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(244, 243, 238, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(244, 243, 238, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -127,7 +124,6 @@ footer {
 }
 
 .brand-word {
-  font-family: var(--sans);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -150,9 +146,21 @@ footer {
 .sound-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 12px;
   color: var(--ink-soft);
+}
+
+.sound-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  transition: background-color 220ms var(--ease);
+}
+
+.sound-status.is-live .sound-status-dot {
+  background: #5ca900;
 }
 
 .sound-status.is-live .sound-status-label {
@@ -174,7 +182,7 @@ footer {
 }
 
 /* ==========================================================================
-   WhatsApp CTA Buttons (Tactile, Quiet Luxury)
+   WhatsApp CTA Buttons
    ========================================================================== */
 .wa-btn {
   display: inline-flex;
@@ -239,10 +247,10 @@ footer {
 }
 
 /* ==========================================================================
-   IMMEDIATE ABOVE-THE-FOLD 4-VIDEO GALLERY STAGE
+   CINEMA REEL GALLERY STAGE
    ========================================================================== */
 .gallery-stage {
-  padding-top: clamp(22px, 3.2vh, 38px);
+  padding-top: clamp(20px, 3vh, 36px);
   padding-bottom: clamp(44px, 6.5vh, 72px);
 }
 
@@ -251,7 +259,7 @@ footer {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px 32px;
+  gap: 10px 32px;
   margin-bottom: clamp(20px, 2.8vh, 30px);
 }
 
@@ -272,10 +280,9 @@ footer {
 .stage-note {
   font-size: 13.5px;
   color: var(--ink-soft);
-  letter-spacing: -0.005em;
 }
 
-/* 4-Up Panoramic Gallery on Desktop */
+/* 4-Up Gallery on Desktop */
 .reel-rail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -285,31 +292,32 @@ footer {
 .reel {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
+  transition: transform 380ms var(--ease), opacity 340ms var(--ease);
 }
 
 .reel-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 68vh;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #141413;
+  background: #121211;
   cursor: pointer;
   box-shadow:
-    0 1px 2px rgba(11, 11, 10, 0.06),
-    0 18px 40px -24px rgba(11, 11, 10, 0.32);
-  transition: transform 420ms var(--ease), opacity 340ms var(--ease), filter 340ms var(--ease), box-shadow 420ms var(--ease);
+    0 1px 2px rgba(11, 11, 10, 0.08),
+    0 20px 44px -24px rgba(11, 11, 10, 0.36);
+  transition: transform 380ms var(--ease), opacity 320ms var(--ease), filter 320ms var(--ease), box-shadow 380ms var(--ease);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
 }
 
 .reel-frame:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 2px 6px rgba(11, 11, 10, 0.08),
-    0 26px 52px -22px rgba(11, 11, 10, 0.4);
+    0 4px 12px rgba(11, 11, 10, 0.1),
+    0 28px 56px -22px rgba(11, 11, 10, 0.44);
 }
 
 .reel-frame:focus-visible {
@@ -317,84 +325,271 @@ footer {
   outline-offset: 4px;
 }
 
-/* Cinema Focus State: Active reel commands the wall; others softly recede */
+/* Cinema Focus State when one video has sound ON */
 .reel-rail.has-sound .reel:not(.is-live) .reel-frame {
-  opacity: 0.56;
-  filter: saturate(0.75);
+  opacity: 0.52;
+  filter: saturate(0.72);
 }
 
 .reel-rail.has-sound .reel:not(.is-live) .reel-frame:hover {
-  opacity: 0.9;
+  opacity: 0.92;
   filter: saturate(1);
 }
 
 .reel.is-live .reel-frame {
-  transform: translateY(-5px) scale(1.012);
+  transform: translateY(-5px) scale(1.014);
   box-shadow:
     0 0 0 2px var(--ink),
-    0 30px 60px -24px rgba(11, 11, 10, 0.48);
+    0 32px 64px -24px rgba(11, 11, 10, 0.5);
 }
 
 .reel-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #141413;
+  background: #121211;
 }
 
-/* Whisper-quiet floating icon controls tucked in bottom-right only */
-.reel-controls {
+/* Clean cinema top & bottom gradient scrims for crisp HUD legibility */
+.reel-frame::before,
+.reel-frame::after {
+  content: '';
   position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.reel-frame::before {
+  top: 0;
+  height: 76px;
+  background: linear-gradient(to bottom, rgba(10, 10, 9, 0.58), transparent);
+}
+
+.reel-frame::after {
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(to top, rgba(10, 10, 9, 0.72), transparent);
+}
+
+/* Top HUD: Live Dot + Index + Real-Time Running Clock */
+.reel-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
   right: 12px;
-  bottom: 14px;
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
-.reel-audio-btn,
-.reel-replay {
-  width: 34px;
-  height: 34px;
+.reel-badge,
+.reel-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(11, 11, 10, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: rgba(244, 243, 238, 0.92);
+}
+
+.live-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: rgba(244, 243, 238, 0.65);
+  transition: background-color 220ms var(--ease);
+}
+
+.reel.is-playing .live-dot {
+  background: var(--lime);
+  animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Unmistakable Frosted-Glass Video Trigger (Lower-Third Center when Muted) */
+.listen-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.64);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f3ee;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease), transform 280ms var(--ease), background-color 220ms var(--ease);
+}
+
+.reel-frame:hover .listen-prompt {
+  background: rgba(14, 14, 13, 0.84);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.listen-play-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.listen-play-circle .ic-play {
+  width: 12px;
+  height: 12px;
+  margin-left: 1px;
+}
+
+.spinner {
+  display: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(11, 11, 10, 0.22);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.reel.is-buffering .listen-play-circle .ic-play {
+  display: none;
+}
+
+.reel.is-buffering .listen-play-circle .spinner {
+  display: block;
+}
+
+.listen-copy {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Hide listen prompt cleanly when active */
+.reel.is-live .listen-prompt {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+/* Active Cinema Dock (Pause / Replay / Sound On Pill) */
+.active-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 240ms var(--ease), transform 260ms var(--ease);
+}
+
+.reel.is-live .active-dock {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dock-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-btn {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(11, 11, 10, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 11, 10, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #f4f3ee;
-  transition: background-color 220ms var(--ease), color 220ms var(--ease), opacity 220ms var(--ease), transform 220ms var(--ease);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
 }
 
-.reel-audio-btn svg,
-.reel-replay svg {
-  width: 15px;
-  height: 15px;
+.dock-btn:hover {
+  background: rgba(11, 11, 10, 0.92);
+  transform: scale(1.05);
 }
 
-.reel-replay {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
+.dock-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
-.reel.is-live .reel-replay {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+.dock-btn .ic-resume {
+  display: none;
 }
 
-.reel-replay:hover {
-  background: rgba(11, 11, 10, 0.9);
+.reel.is-paused .dock-btn .ic-pause {
+  display: none;
+}
+
+.reel.is-paused .dock-btn .ic-resume {
+  display: block;
+}
+
+.dock-sound-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.dock-sound-pill:hover {
+  background: #b8ff29;
+  transform: scale(1.03);
 }
 
 .wave {
-  display: none;
+  display: inline-flex;
   align-items: flex-end;
-  gap: 2.5px;
-  height: 12px;
+  gap: 2px;
+  height: 11px;
 }
 
 .wave i {
@@ -406,50 +601,55 @@ footer {
 }
 
 .wave i:nth-child(1) { height: 5px; animation-delay: 0s; }
-.wave i:nth-child(2) { height: 12px; animation-delay: 0.18s; }
+.wave i:nth-child(2) { height: 11px; animation-delay: 0.18s; }
 .wave i:nth-child(3) { height: 7px; animation-delay: 0.34s; }
 
+.reel.is-paused .wave i {
+  animation-play-state: paused;
+}
+
 @keyframes waveBar {
-  0%, 100% { transform: scaleY(0.4); }
+  0%, 100% { transform: scaleY(0.38); }
   50% { transform: scaleY(1); }
 }
 
-.reel.is-live .reel-audio-btn {
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.reel.is-live .ic-off {
-  display: none;
-}
-
-.reel.is-live .wave {
-  display: inline-flex;
-}
-
-/* Hairline progress indicator */
-.reel-bar {
+/* Interactive Progress Scrubber along bottom edge */
+.scrubber {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2.5px;
-  background: rgba(255, 255, 255, 0.18);
-  z-index: 4;
+  height: 14px;
+  display: flex;
+  align-items: flex-end;
+  z-index: 6;
+  cursor: pointer;
 }
 
-.reel-bar-fill {
+.scrubber-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: height 180ms var(--ease);
+}
+
+.scrubber:hover .scrubber-track,
+.reel.is-live .scrubber-track {
+  height: 4px;
+}
+
+.scrubber-fill {
   display: block;
   height: 100%;
   width: 0%;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.85);
 }
 
-.reel.is-live .reel-bar-fill {
+.reel.is-live .scrubber-fill {
   background: var(--lime);
 }
 
-/* Single-line minimalist museum caption */
+/* Clean Minimal Caption Below Frame */
 .reel-caption {
   display: flex;
   align-items: baseline;
@@ -470,11 +670,12 @@ footer {
   color: var(--ink-faint);
 }
 
-.rail-dots {
+/* Mobile Carousel Navigation Bar (hidden on desktop) */
+.rail-nav {
   display: none;
 }
 
-/* Direct Repeat CTA right beneath the 4 reels */
+/* Direct Repeat CTA beneath the 4 reels */
 .stage-cta-bar {
   margin-top: clamp(28px, 4.2vh, 44px);
   padding-top: 22px;
@@ -488,14 +689,14 @@ footer {
 
 .stage-cta-line {
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   font-weight: 400;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 /* ==========================================================================
-   Manifesto — Quiet Japanese Editorial Band (Ma / Restraint)
+   Manifesto
    ========================================================================== */
 .manifesto {
   padding-block: clamp(68px, 10vh, 128px);
@@ -525,7 +726,6 @@ footer {
 
 .manifesto-text {
   font-size: clamp(1rem, 1.3vw, 1.15rem);
-  font-weight: 400;
   line-height: 1.72;
   color: var(--ink-soft);
   max-width: 540px;
@@ -555,7 +755,7 @@ footer {
 }
 
 /* ==========================================================================
-   Zen Closing CTA + Mascot Seal
+   Zen Closing CTA + Mascot
    ========================================================================== */
 .closing {
   padding-block: clamp(76px, 11vh, 144px);
@@ -598,9 +798,6 @@ footer {
   color: var(--ink-soft);
 }
 
-/* ==========================================================================
-   Minimal Footer
-   ========================================================================== */
 .foot {
   border-top: 1px solid var(--hairline);
   padding-block: 24px;
@@ -620,7 +817,7 @@ footer {
 }
 
 /* ==========================================================================
-   Responsive — Native Horizontal Swipe Reel Showcase on Tablet & Mobile
+   Responsive — Silky Center-Snapped Mobile Cinema Carousel
    ========================================================================== */
 @media (max-width: 960px) {
   .stage-header {
@@ -631,12 +828,13 @@ footer {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--pad);
-    gap: 14px;
+    gap: 16px;
     margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
-    padding-bottom: 8px;
+    padding-inline: 11vw;
+    padding-top: 6px;
+    padding-bottom: 14px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .reel-rail::-webkit-scrollbar {
@@ -644,34 +842,61 @@ footer {
   }
 
   .reel {
-    flex: 0 0 74vw;
-    max-width: 310px;
-    scroll-snap-align: start;
+    flex: 0 0 78vw;
+    max-width: 315px;
+    scroll-snap-align: center;
+    transform: scale(0.95);
+    opacity: 0.72;
   }
 
-  .reel-frame {
-    max-height: 62vh;
+  .reel.is-in-focus {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .rail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .rail-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .rail-arrow:active {
+    transform: scale(0.94);
+    background: var(--paper-soft);
   }
 
   .rail-dots {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-top: 14px;
+    gap: 8px;
   }
 
-  .rail-dots span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--hairline);
-    transition: width 240ms var(--ease), background-color 240ms var(--ease);
-  }
-
-  .rail-dots span.is-current {
-    width: 20px;
+  .rail-dots button {
+    width: 7px;
+    height: 7px;
     border-radius: 999px;
+    background: rgba(11, 11, 10, 0.2);
+    transition: width 260ms var(--ease), background-color 260ms var(--ease);
+  }
+
+  .rail-dots button.is-current {
+    width: 24px;
     background: var(--ink);
   }
 
@@ -704,15 +929,9 @@ footer {
     font-size: 13px;
   }
 
-  .reel {
-    flex: 0 0 78vw;
-    max-width: 300px;
-  }
-
   .stage-cta-bar {
     flex-direction: column;
     align-items: stretch;
-    text-align: left;
   }
 
   .stage-cta-bar .wa-btn {

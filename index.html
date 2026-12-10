@@ -13,13 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <!-- Delicate washi paper grain -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Whisper-quiet top bar -->
+  <!-- Slim gallery top bar -->
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#" class="brand" aria-label="studioless">
@@ -30,7 +29,8 @@
 
       <div class="topbar-right">
         <div class="sound-status" id="sound-status" aria-live="polite">
-          <span class="sound-status-label" id="sound-status-label">Muted</span>
+          <span class="sound-status-dot" aria-hidden="true"></span>
+          <span class="sound-status-label" id="sound-status-label">All muted</span>
           <button type="button" class="sound-mute-btn" id="sound-mute-btn" hidden>Mute</button>
         </div>
 
@@ -50,7 +50,7 @@
   </header>
 
   <main>
-    <!-- IMMEDIATE ABOVE-THE-FOLD GALLERY STAGE -->
+    <!-- IMMEDIATE ABOVE-THE-FOLD CINEMA REEL GALLERY -->
     <section class="gallery-stage" id="work" aria-label="Selected Video Reels">
       <div class="wrap">
         <div class="stage-header">
@@ -58,15 +58,14 @@
             Direct-response ads, <em>without the studio.</em>
           </h1>
           <p class="stage-note">
-            Tap any frame for sound. Built from one product link in 48 hours.
+            All 4 reels play live — tap any video to hear sound.
           </p>
         </div>
 
-        <!-- 4-Up Desktop Gallery / Native Swipe Showcase on Mobile -->
         <div class="reel-rail" id="reel-rail">
           <!-- 01 Amiri Scents -->
-          <article class="reel" data-index="0" data-name="Amiri Scents">
-            <div class="reel-frame" role="button" tabindex="0" aria-label="Toggle sound for Amiri Scents" aria-pressed="false">
+          <article class="reel is-in-focus" data-index="0" data-name="Amiri Scents">
+            <div class="reel-frame" role="button" tabindex="0" aria-label="Play Amiri Scents with sound" aria-pressed="false">
               <video
                 class="reel-video"
                 src="assets/videos/01_amiri.mp4"
@@ -78,22 +77,57 @@
                 preload="auto"
               ></video>
 
-              <div class="reel-controls">
-                <button type="button" class="reel-replay" aria-label="Replay Amiri Scents from start" title="Replay">
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <span class="reel-audio-btn" aria-hidden="true">
-                  <svg class="ic-off" viewBox="0 0 18 18" fill="none">
-                    <path d="M8.2 4.4L4.8 7.3H2.6V10.7H4.8L8.2 13.6V4.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <path d="M11.6 6.8L15.4 10.6M15.4 6.8L11.6 10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  </svg>
-                  <span class="wave"><i></i><i></i><i></i></span>
+              <!-- Top cinema HUD -->
+              <div class="reel-top">
+                <span class="reel-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>01</span>
                 </span>
+                <span class="reel-clock">0:00 / 0:46</span>
               </div>
 
-              <div class="reel-bar" aria-hidden="true"><span class="reel-bar-fill"></span></div>
+              <!-- Unmistakable frosted glass Listen trigger (hides once unmuted) -->
+              <div class="listen-prompt" aria-hidden="true">
+                <span class="listen-play-circle">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                  </svg>
+                  <span class="spinner"></span>
+                </span>
+                <span class="listen-copy">Tap for sound</span>
+              </div>
+
+              <!-- Active Cinema Dock (shown when sound is ON) -->
+              <div class="active-dock">
+                <div class="dock-left">
+                  <button type="button" class="dock-btn btn-pause" aria-label="Pause or resume video" title="Pause / Play">
+                    <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="3" width="2.8" height="10" rx="1"/>
+                      <rect x="9.2" y="3" width="2.8" height="10" rx="1"/>
+                    </svg>
+                    <svg class="ic-resume" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="dock-btn btn-replay" aria-label="Restart from beginning" title="Restart">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="button" class="dock-sound-pill btn-mute" aria-label="Mute video">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Sound on</span>
+                </button>
+              </div>
+
+              <!-- Interactive Scrubbable Progress Bar -->
+              <div class="scrubber" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-track">
+                  <span class="scrubber-fill"></span>
+                </div>
+              </div>
             </div>
 
             <div class="reel-caption">
@@ -104,7 +138,7 @@
 
           <!-- 02 Whipped Honey -->
           <article class="reel" data-index="1" data-name="Whipped Honey">
-            <div class="reel-frame" role="button" tabindex="0" aria-label="Toggle sound for Whipped Honey" aria-pressed="false">
+            <div class="reel-frame" role="button" tabindex="0" aria-label="Play Whipped Honey with sound" aria-pressed="false">
               <video
                 class="reel-video"
                 src="assets/videos/02_savannah.mp4"
@@ -113,25 +147,56 @@
                 muted
                 loop
                 playsinline
-                preload="auto"
+                preload="metadata"
               ></video>
 
-              <div class="reel-controls">
-                <button type="button" class="reel-replay" aria-label="Replay Whipped Honey from start" title="Replay">
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <span class="reel-audio-btn" aria-hidden="true">
-                  <svg class="ic-off" viewBox="0 0 18 18" fill="none">
-                    <path d="M8.2 4.4L4.8 7.3H2.6V10.7H4.8L8.2 13.6V4.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <path d="M11.6 6.8L15.4 10.6M15.4 6.8L11.6 10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  </svg>
-                  <span class="wave"><i></i><i></i><i></i></span>
+              <div class="reel-top">
+                <span class="reel-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>02</span>
                 </span>
+                <span class="reel-clock">0:00 / 0:30</span>
               </div>
 
-              <div class="reel-bar" aria-hidden="true"><span class="reel-bar-fill"></span></div>
+              <div class="listen-prompt" aria-hidden="true">
+                <span class="listen-play-circle">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                  </svg>
+                  <span class="spinner"></span>
+                </span>
+                <span class="listen-copy">Tap for sound</span>
+              </div>
+
+              <div class="active-dock">
+                <div class="dock-left">
+                  <button type="button" class="dock-btn btn-pause" aria-label="Pause or resume video" title="Pause / Play">
+                    <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="3" width="2.8" height="10" rx="1"/>
+                      <rect x="9.2" y="3" width="2.8" height="10" rx="1"/>
+                    </svg>
+                    <svg class="ic-resume" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="dock-btn btn-replay" aria-label="Restart from beginning" title="Restart">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="button" class="dock-sound-pill btn-mute" aria-label="Mute video">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Sound on</span>
+                </button>
+              </div>
+
+              <div class="scrubber" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-track">
+                  <span class="scrubber-fill"></span>
+                </div>
+              </div>
             </div>
 
             <div class="reel-caption">
@@ -142,7 +207,7 @@
 
           <!-- 03 Aura Collagen -->
           <article class="reel" data-index="2" data-name="Aura Collagen">
-            <div class="reel-frame" role="button" tabindex="0" aria-label="Toggle sound for Aura Collagen" aria-pressed="false">
+            <div class="reel-frame" role="button" tabindex="0" aria-label="Play Aura Collagen with sound" aria-pressed="false">
               <video
                 class="reel-video"
                 src="assets/videos/03_yoooo.mp4"
@@ -151,25 +216,56 @@
                 muted
                 loop
                 playsinline
-                preload="auto"
+                preload="metadata"
               ></video>
 
-              <div class="reel-controls">
-                <button type="button" class="reel-replay" aria-label="Replay Aura Collagen from start" title="Replay">
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <span class="reel-audio-btn" aria-hidden="true">
-                  <svg class="ic-off" viewBox="0 0 18 18" fill="none">
-                    <path d="M8.2 4.4L4.8 7.3H2.6V10.7H4.8L8.2 13.6V4.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <path d="M11.6 6.8L15.4 10.6M15.4 6.8L11.6 10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  </svg>
-                  <span class="wave"><i></i><i></i><i></i></span>
+              <div class="reel-top">
+                <span class="reel-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>03</span>
                 </span>
+                <span class="reel-clock">0:00 / 0:13</span>
               </div>
 
-              <div class="reel-bar" aria-hidden="true"><span class="reel-bar-fill"></span></div>
+              <div class="listen-prompt" aria-hidden="true">
+                <span class="listen-play-circle">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                  </svg>
+                  <span class="spinner"></span>
+                </span>
+                <span class="listen-copy">Tap for sound</span>
+              </div>
+
+              <div class="active-dock">
+                <div class="dock-left">
+                  <button type="button" class="dock-btn btn-pause" aria-label="Pause or resume video" title="Pause / Play">
+                    <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="3" width="2.8" height="10" rx="1"/>
+                      <rect x="9.2" y="3" width="2.8" height="10" rx="1"/>
+                    </svg>
+                    <svg class="ic-resume" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="dock-btn btn-replay" aria-label="Restart from beginning" title="Restart">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="button" class="dock-sound-pill btn-mute" aria-label="Mute video">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Sound on</span>
+                </button>
+              </div>
+
+              <div class="scrubber" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-track">
+                  <span class="scrubber-fill"></span>
+                </div>
+              </div>
             </div>
 
             <div class="reel-caption">
@@ -180,7 +276,7 @@
 
           <!-- 04 Zippra -->
           <article class="reel" data-index="3" data-name="Zippra">
-            <div class="reel-frame" role="button" tabindex="0" aria-label="Toggle sound for Zippra" aria-pressed="false">
+            <div class="reel-frame" role="button" tabindex="0" aria-label="Play Zippra with sound" aria-pressed="false">
               <video
                 class="reel-video"
                 src="assets/videos/04_zippra.mp4"
@@ -189,25 +285,56 @@
                 muted
                 loop
                 playsinline
-                preload="auto"
+                preload="metadata"
               ></video>
 
-              <div class="reel-controls">
-                <button type="button" class="reel-replay" aria-label="Replay Zippra from start" title="Replay">
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <span class="reel-audio-btn" aria-hidden="true">
-                  <svg class="ic-off" viewBox="0 0 18 18" fill="none">
-                    <path d="M8.2 4.4L4.8 7.3H2.6V10.7H4.8L8.2 13.6V4.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <path d="M11.6 6.8L15.4 10.6M15.4 6.8L11.6 10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  </svg>
-                  <span class="wave"><i></i><i></i><i></i></span>
+              <div class="reel-top">
+                <span class="reel-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>04</span>
                 </span>
+                <span class="reel-clock">0:00 / 1:39</span>
               </div>
 
-              <div class="reel-bar" aria-hidden="true"><span class="reel-bar-fill"></span></div>
+              <div class="listen-prompt" aria-hidden="true">
+                <span class="listen-play-circle">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                  </svg>
+                  <span class="spinner"></span>
+                </span>
+                <span class="listen-copy">Tap for sound</span>
+              </div>
+
+              <div class="active-dock">
+                <div class="dock-left">
+                  <button type="button" class="dock-btn btn-pause" aria-label="Pause or resume video" title="Pause / Play">
+                    <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="3" width="2.8" height="10" rx="1"/>
+                      <rect x="9.2" y="3" width="2.8" height="10" rx="1"/>
+                    </svg>
+                    <svg class="ic-resume" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M5 3.6v8.8a.6.6 0 0 0 .92.5l7.1-4.4a.6.6 0 0 0 0-1l-7.1-4.4A.6.6 0 0 0 5 3.6Z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="dock-btn btn-replay" aria-label="Restart from beginning" title="Restart">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6M3 3v3h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="button" class="dock-sound-pill btn-mute" aria-label="Mute video">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Sound on</span>
+                </button>
+              </div>
+
+              <div class="scrubber" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-track">
+                  <span class="scrubber-fill"></span>
+                </div>
+              </div>
             </div>
 
             <div class="reel-caption">
@@ -217,15 +344,19 @@
           </article>
         </div>
 
-        <!-- Mobile swipe hint dots -->
-        <div class="rail-dots" id="rail-dots" aria-hidden="true">
-          <span class="is-current"></span>
-          <span></span>
-          <span></span>
-          <span></span>
+        <!-- Tactile Mobile Carousel Controls (Prev / Clickable Dots / Next) -->
+        <div class="rail-nav" id="rail-nav">
+          <button type="button" class="rail-arrow" id="rail-prev" aria-label="Previous video">←</button>
+          <div class="rail-dots" id="rail-dots">
+            <button type="button" class="is-current" data-goto="0" aria-label="Go to Amiri Scents"></button>
+            <button type="button" data-goto="1" aria-label="Go to Whipped Honey"></button>
+            <button type="button" data-goto="2" aria-label="Go to Aura Collagen"></button>
+            <button type="button" data-goto="3" aria-label="Go to Zippra"></button>
+          </div>
+          <button type="button" class="rail-arrow" id="rail-next" aria-label="Next video">→</button>
         </div>
 
-        <!-- Calm immediate CTA bar directly under the 4 videos -->
+        <!-- Repeat CTA Bar Directly Beneath Reels -->
         <div class="stage-cta-bar">
           <p class="stage-cta-line">Want one built for your product?</p>
           <a
@@ -242,7 +373,7 @@
       </div>
     </section>
 
-    <!-- QUIET JAPANESE EDITORIAL STATEMENT (MA / BREATHING SPACE) -->
+    <!-- QUIET JAPANESE EDITORIAL STATEMENT -->
     <section class="manifesto" aria-label="How Studioless Works">
       <div class="wrap manifesto-grid">
         <div class="manifesto-left">
@@ -313,6 +444,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
