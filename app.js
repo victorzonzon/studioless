@@ -1,5 +1,107 @@
 (() => {
   /* ========================================================================
+     0. OPTIONAL DTC BRAND MODE (?for=brands) — Keeps Default 100% Agency
+     ======================================================================== */
+  const urlParams = new URLSearchParams(window.location.search);
+  const forParam = (urlParams.get('for') || '').toLowerCase();
+  const isBrandMode = forParam === 'brands' || forParam === 'brand' || forParam === 'dtc' || urlParams.has('brands');
+
+  if (isBrandMode) {
+    document.title = 'studioless — 48h Ad Creative for DTC E-Commerce Brands';
+    const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+    const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+    const setHref = (id, msg) => {
+      const el = document.getElementById(id);
+      if (el) el.href = `https://wa.me/2349167258828?text=${encodeURIComponent(msg)}`;
+    };
+
+    // Reorder reels so DTC product ads (Amiri Scents, Whipped Honey, Aura Collagen) lead 01-03
+    const railEl = document.getElementById('reel-rail');
+    const dotsWrap = document.getElementById('rail-dots');
+    if (railEl) {
+      const cards = Array.from(railEl.querySelectorAll('.reel'));
+      const order = ['Amiri Scents', 'Whipped Honey', 'Aura Collagen', 'BloxLeads'];
+      const sorted = order.map((n) => cards.find((c) => c.dataset.name === n)).filter(Boolean);
+      if (sorted.length === cards.length) {
+        sorted.forEach((card, idx) => {
+          card.dataset.index = String(idx);
+          card.classList.toggle('is-in-focus', idx === 0);
+          const numSpan = card.querySelector('.reel-top .glass-pill span:last-child');
+          if (numSpan) numSpan.textContent = String(idx + 1).padStart(2, '0');
+          railEl.appendChild(card);
+        });
+        if (dotsWrap) {
+          dotsWrap.innerHTML = sorted
+            .map((c, idx) => `<button type="button"${idx === 0 ? ' class="is-current"' : ''} data-goto="${idx}" aria-label="Go to ${c.dataset.name}"></button>`)
+            .join('');
+        }
+      }
+    }
+
+    // Hero & Nav copy
+    setText('.hero .eyebrow span', '[ 48H AD CREATIVE FOR DTC BRANDS · ZERO SHIPPING ]');
+    setText('.hero-sub', 'Scroll-stopping 9:16 video ads and direct-response statics for e-commerce brands — delivered in 48 hours from your store link and 3 product photos.');
+    const heroBtnSpan = document.querySelector('#cta-hero-wa span:nth-child(2)');
+    if (heroBtnSpan) heroBtnSpan.textContent = 'Start a $125 48h Test Kit';
+
+    // Section 03 Proof copy
+    setText('#proof .section-code', '[ 03 · WHY BRANDS SWITCH ]');
+    const signalTexts = document.querySelectorAll('#proof .signal-text');
+    if (signalTexts[2]) {
+      signalTexts[2].textContent = 'Just send your store link + 3 product photos. We handle angle research, scripting, visual production, and editing in 48 hours.';
+    }
+    const signalSub = document.querySelectorAll('#proof .signal-meta span');
+    if (signalSub[2]) signalSub[2].textContent = 'Ready to Upload · Meta & TikTok';
+
+    // Section 04 Partner -> Brand packages
+    setText('#partner .section-code', '[ 04 · HOW WE WORK ]');
+    setHtml('#partner .partner-title', 'Built for brand <em>creative velocity.</em>');
+    setText('#partner .partner-sub', 'Start with one risk-free $125 48h brand test kit. Scale into predictable 4-week creative batches only after you see the ads perform.');
+
+    const lightCard = document.querySelector('.plan-light');
+    if (lightCard) {
+      const note = lightCard.querySelector('.plan-note');
+      const name = lightCard.querySelector('.plan-name');
+      const tag = lightCard.querySelector('.plan-tagline');
+      const ctaSpan = lightCard.querySelector('#cta-kit-wa span:first-child');
+      if (note) note.textContent = '$125 · Zero Retainer';
+      if (name) name.textContent = '48h Brand Test Kit';
+      if (tag) tag.textContent = 'Prove the quality on your hero product before committing to anything ongoing.';
+      if (ctaSpan) ctaSpan.textContent = 'Book a $125 48h Test Kit';
+    }
+
+    const darkCard = document.querySelector('.plan-dark');
+    if (darkCard) {
+      const chip = darkCard.querySelector('.plan-chip');
+      const pop = darkCard.querySelector('.plan-popular');
+      const dts = darkCard.querySelectorAll('.plan-specs dt');
+      const dds = darkCard.querySelectorAll('.plan-specs dd');
+      const ctaSpan = darkCard.querySelector('#cta-partner-wa span:first-child');
+      if (chip) chip.textContent = '02 · MONTHLY SCALE';
+      if (pop) pop.textContent = 'Most Popular';
+      if (dts[2]) dts[2].textContent = 'Your Input';
+      if (dds[3]) dds[3].textContent = 'Ready-to-Launch Async';
+      if (ctaSpan) ctaSpan.textContent = 'Request 4-Week Packages';
+    }
+
+    // Banner, Closing & Footer
+    setText('.luminous-title', 'Not sure which creative angles fit your store?');
+    setText('.luminous-sub', 'Drop your store link on WhatsApp — Victor will reply with the exact 3 hooks we’d test first.');
+    setHtml('.closing-title', 'Send your store link.<br><em>See what we build.</em>');
+    setText('.foot-brand', 'studioless · 48h DTC Ad Creative Lab');
+
+    // Brand-tailored WhatsApp prefill links
+    setHref('cta-top-wa', 'Hi Victor, I run a DTC brand and want to hear about the $125 48h Brand Test Kit.');
+    setHref('cta-hero-wa', 'Hi Victor, I just checked out Studioless and want to test a $125 48h Brand Test Kit (1 video + 3 statics) for my store.');
+    setHref('cta-kit-wa', 'Hi Victor, I’d like to book a $125 48h Brand Test Kit (1 video + 3 statics) for my store.');
+    setHref('cta-partner-wa', 'Hi Victor, can you send over your 4-week DTC brand creative packages (video + statics)?');
+    setHref('cta-banner-wa', 'Hi Victor, here’s my store link — what 3 ad angles would you test first?');
+    setHref('cta-closing-wa', 'Hi Victor, I just checked out Studioless and want to test new ad creative for my brand.');
+    setHref('ghost-cta', 'Hi Victor, I just checked out Studioless and want to test a $125 48h Brand Test Kit.');
+    setHref('lb-wa', 'Hi Victor, I love this static ad style on Studioless and want to test a $125 48h Brand Test Kit for my store.');
+  }
+
+  /* ========================================================================
      1. VIDEO REELS — Exclusive Sound, Scrubbing, Pause/Replay & Mobile Snap
      ======================================================================== */
   const rail = document.getElementById('reel-rail');
@@ -352,38 +454,71 @@
   const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
   const sections = Array.from(document.querySelectorAll('[data-ghost-section]'));
 
-  const GHOST_LINES = {
-    hero: {
-      text: 'Tap any fanned card or scroll down to hear the live reels.',
-      cta: false,
-      eyeX: 0,
-    },
-    reels: {
-      text: 'Tap Reel 01 for sound — built from a client brief in 48 hours.',
-      cta: false,
-      eyeX: -2,
-    },
-    statics: {
-      text: '61% of winning Meta ads are static. Tap any card to zoom.',
-      cta: false,
-      eyeX: 2,
-    },
-    proof: {
-      text: 'Zero product shipping — just a store link + 3 product photos.',
-      cta: false,
-      eyeX: -1,
-    },
-    partner: {
-      text: 'No retainers upfront. Test us on one 48h client kit first.',
-      cta: true,
-      eyeX: 1,
-    },
-    contact: {
-      text: 'Ready to test a client? Victor replies fast on WhatsApp.',
-      cta: true,
-      eyeX: 0,
-    },
-  };
+  const GHOST_LINES = isBrandMode
+    ? {
+        hero: {
+          text: 'Tap any fanned card or scroll down to hear the live product reels.',
+          cta: false,
+          eyeX: 0,
+        },
+        reels: {
+          text: 'Tap Reel 01 for sound — built from 3 product photos in 48 hours.',
+          cta: false,
+          eyeX: -2,
+        },
+        statics: {
+          text: '61% of winning Meta ads are static. Tap any card to zoom.',
+          cta: false,
+          eyeX: 2,
+        },
+        proof: {
+          text: 'Zero product shipping — just your store link + 3 product photos.',
+          cta: false,
+          eyeX: -1,
+        },
+        partner: {
+          text: 'No retainers upfront. Test us on one $125 48h brand kit first.',
+          cta: true,
+          eyeX: 1,
+        },
+        contact: {
+          text: 'Ready to test fresh ads for your store? Victor replies fast.',
+          cta: true,
+          eyeX: 0,
+        },
+      }
+    : {
+        hero: {
+          text: 'Tap any fanned card or scroll down to hear the live reels.',
+          cta: false,
+          eyeX: 0,
+        },
+        reels: {
+          text: 'Tap Reel 01 for sound — built from a client brief in 48 hours.',
+          cta: false,
+          eyeX: -2,
+        },
+        statics: {
+          text: '61% of winning Meta ads are static. Tap any card to zoom.',
+          cta: false,
+          eyeX: 2,
+        },
+        proof: {
+          text: 'Zero product shipping — just a store link + 3 product photos.',
+          cta: false,
+          eyeX: -1,
+        },
+        partner: {
+          text: 'No retainers upfront. Test us on one 48h client kit first.',
+          cta: true,
+          eyeX: 1,
+        },
+        contact: {
+          text: 'Ready to test a client? Victor replies fast on WhatsApp.',
+          cta: true,
+          eyeX: 0,
+        },
+      };
 
   let activeSection = 'hero';
   let userDismissed = false;
