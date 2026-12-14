@@ -52,7 +52,7 @@
       const video = reel.querySelector('.reel-video');
       const frame = reel.querySelector('.reel-frame');
       video.muted = true;
-      reel.classList.remove('is-live', 'is-paused');
+      reel.classList.remove('is-live', 'is-paused', 'is-buffering');
       frame.setAttribute('aria-pressed', 'false');
       if (video.paused) playSafe(video, reel);
     });
@@ -80,7 +80,7 @@
         frame.setAttribute('aria-pressed', 'true');
       } else {
         video.muted = true;
-        reel.classList.remove('is-live', 'is-paused');
+        reel.classList.remove('is-live', 'is-paused', 'is-buffering');
         frame.setAttribute('aria-pressed', 'false');
         if (video.paused) playSafe(video, reel);
       }
@@ -103,17 +103,11 @@
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    playSafe(video, reel);
 
-    if (index === 0) {
-      playSafe(video, reel);
-    } else {
-      setTimeout(() => {
-        video.preload = 'auto';
-        playSafe(video, reel);
-      }, 220 * index);
-    }
-
-    video.addEventListener('waiting', () => reel.classList.add('is-buffering'));
+    video.addEventListener('waiting', () => {
+      if (liveIndex === index) reel.classList.add('is-buffering');
+    });
     video.addEventListener('playing', () => {
       reel.classList.remove('is-buffering', 'is-paused');
       reel.classList.add('is-playing');
@@ -253,6 +247,7 @@
   const lbClose = document.getElementById('lb-close');
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
+  const ghostCompanion = document.getElementById('ghost-companion');
 
   let currentLbList = staticCards;
   let currentLbPos = 0;
@@ -300,11 +295,13 @@
     renderLightbox();
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (ghostCompanion) ghostCompanion.classList.add('is-hidden');
   }
 
   function closeLightbox() {
     lb.hidden = true;
     document.body.style.overflow = '';
+    if (ghostCompanion) ghostCompanion.classList.remove('is-hidden');
   }
 
   function stepLightbox(delta) {
@@ -342,4 +339,158 @@
     if (e.key === 'ArrowLeft') stepLightbox(-1);
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
+
+  /* ========================================================================
+     3. FLUID SCROLL-FOLLOWING GHOST COMPANION + NAV SCROLLSPY
+     ======================================================================== */
+  const ghostBubble = document.getElementById('ghost-bubble');
+  const ghostMsg = document.getElementById('ghost-msg');
+  const ghostCta = document.getElementById('ghost-cta');
+  const ghostBtn = document.getElementById('ghost-avatar-btn');
+  const ghostDismiss = document.getElementById('ghost-dismiss');
+  const ghostEyes = document.getElementById('ghost-eyes');
+  const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
+  const sections = Array.from(document.querySelectorAll('[data-ghost-section]'));
+
+  const GHOST_LINES = {
+    hero: {
+      text: 'Tap any fanned card or scroll down to hear the live reels.',
+      cta: false,
+      eyeX: 0,
+    },
+    reels: {
+      text: 'Tap Reel 01 for sound — built from a client brief in 48 hours.',
+      cta: false,
+      eyeX: -2,
+    },
+    statics: {
+      text: '61% of winning Meta ads are static. Tap any card to zoom.',
+      cta: false,
+      eyeX: 2,
+    },
+    proof: {
+      text: 'Zero product shipping — just a store link + 3 product photos.',
+      cta: false,
+      eyeX: -1,
+    },
+    partner: {
+      text: 'No retainers upfront. Test us on one 48h client kit first.',
+      cta: true,
+      eyeX: 1,
+    },
+    contact: {
+      text: 'Ready to test a client? Victor replies fast on WhatsApp.',
+      cta: true,
+      eyeX: 0,
+    },
+  };
+
+  let activeSection = 'hero';
+  let userDismissed = false;
+  let mobileTuckTimer = null;
+
+  function scheduleMobileTuck() {
+    clearTimeout(mobileTuckTimer);
+    if (window.innerWidth <= 680 && ghostCompanion && !userDismissed) {
+      mobileTuckTimer = setTimeout(() => {
+        if (!userDismissed) ghostCompanion.classList.add('is-collapsed');
+      }, 4200);
+    }
+  }
+
+  function setGhostSection(key) {
+    if (!ghostMsg || !GHOST_LINES[key] || activeSection === key) return;
+    activeSection = key;
+
+    // Update topnav active highlight cleanly
+    navLinks.forEach((a) => {
+      a.classList.toggle('is-current', a.dataset.nav === key);
+    });
+
+    const cfg = GHOST_LINES[key];
+    ghostMsg.textContent = cfg.text;
+    if (ghostCta) ghostCta.hidden = !cfg.cta;
+    if (ghostEyes) ghostEyes.style.transform = `translateX(${cfg.eyeX}px)`;
+
+    // Trigger joyful spring hop + bubble pop
+    if (ghostBtn) {
+      ghostBtn.classList.remove('is-hop');
+      void ghostBtn.offsetWidth;
+      ghostBtn.classList.add('is-hop');
+    }
+
+    if (!userDismissed && ghostBubble && ghostCompanion) {
+      ghostCompanion.classList.remove('is-collapsed');
+      ghostBubble.classList.remove('is-popping');
+      void ghostBubble.offsetWidth;
+      ghostBubble.classList.add('is-popping');
+      scheduleMobileTuck();
+    }
+  }
+
+  // Track which section owns the center viewport cleanly on scroll
+  function detectActiveSection() {
+    const midY = window.innerHeight * 0.42;
+    let best = 'hero';
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= midY && r.bottom > 120) {
+        best = sec.dataset.ghostSection;
+      }
+    }
+    setGhostSection(best);
+  }
+
+  // Subtle fluid scroll-inertia tilt on the floating ghost
+  let lastScrollY = window.scrollY;
+  let scrollRaf = null;
+  let settleTimer = null;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        const dy = window.scrollY - lastScrollY;
+        lastScrollY = window.scrollY;
+        detectActiveSection();
+
+        if (ghostCompanion && !ghostCompanion.classList.contains('is-hidden')) {
+          const shift = Math.max(-10, Math.min(10, dy * 0.18));
+          ghostCompanion.style.transform = `translateY(${shift.toFixed(1)}px)`;
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            ghostCompanion.style.transform = 'translateY(0px)';
+          }, 140);
+        }
+        scrollRaf = null;
+      });
+    },
+    { passive: true }
+  );
+
+  if (ghostDismiss && ghostCompanion) {
+    ghostDismiss.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDismissed = true;
+      ghostCompanion.classList.add('is-collapsed');
+    });
+  }
+
+  if (ghostBtn && ghostCompanion) {
+    ghostBtn.addEventListener('click', () => {
+      const collapsed = ghostCompanion.classList.toggle('is-collapsed');
+      userDismissed = collapsed;
+      ghostBtn.classList.remove('is-hop');
+      void ghostBtn.offsetWidth;
+      ghostBtn.classList.add('is-hop');
+      if (!collapsed && ghostBubble) {
+        ghostBubble.classList.remove('is-popping');
+        void ghostBubble.offsetWidth;
+        ghostBubble.classList.add('is-popping');
+      }
+    });
+  }
+
+  detectActiveSection();
 })();
