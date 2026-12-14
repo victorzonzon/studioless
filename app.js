@@ -1,4 +1,7 @@
 (() => {
+  /* ========================================================================
+     1. VIDEO REELS — Exclusive Sound, Scrubbing, Pause/Replay & Mobile Snap
+     ======================================================================== */
   const rail = document.getElementById('reel-rail');
   const reels = Array.from(document.querySelectorAll('.reel'));
   const statusEl = document.getElementById('sound-status');
@@ -40,7 +43,7 @@
     if (statusLabel) {
       statusLabel.textContent = hasSound
         ? `Listening · ${reels[liveIndex].dataset.name}`
-        : 'All muted';
+        : 'Muted';
     }
   }
 
@@ -87,7 +90,6 @@
     syncTopStatus();
   }
 
-  // Initialize every video reel with staggered smooth startup + live clock + scrubber
   reels.forEach((reel, index) => {
     const video = reel.querySelector('.reel-video');
     const frame = reel.querySelector('.reel-frame');
@@ -102,7 +104,6 @@
     video.defaultMuted = true;
     video.playsInline = true;
 
-    // Stagger playback slightly so Reel 1 gets first 4G bandwidth priority
     if (index === 0) {
       playSafe(video, reel);
     } else {
@@ -135,9 +136,7 @@
       if (clock) clock.textContent = `0:00 / ${fmt(video.duration)}`;
     });
 
-    // Main click on frame: exclusive sound toggle
     frame.addEventListener('click', () => activateSound(index));
-
     frame.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -145,7 +144,6 @@
       }
     });
 
-    // Pause / Resume inside active dock
     pauseBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (video.paused) {
@@ -156,20 +154,17 @@
       }
     });
 
-    // Replay from 0:00
     replayBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       video.currentTime = 0;
       playSafe(video, reel);
     });
 
-    // Explicit mute pill
     mutePill.addEventListener('click', (e) => {
       e.stopPropagation();
       muteAll();
     });
 
-    // Interactive scrubber click to seek anywhere in the video
     scrubber.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!video.duration) return;
@@ -185,7 +180,6 @@
 
   if (muteBtn) muteBtn.addEventListener('click', muteAll);
 
-  // Smooth Mobile Center-Snap Focus + Clickable Dots + Prev/Next Controls
   function scrollToReel(idx) {
     const target = reels[Math.max(0, Math.min(reels.length - 1, idx))];
     if (!target) return;
@@ -235,7 +229,6 @@
   if (prevBtn) prevBtn.addEventListener('click', () => scrollToReel(focusedIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => scrollToReel(focusedIndex + 1));
 
-  // Ensure muted autoplay resumes cleanly if mobile battery saver paused it until first touch
   const unlockAutoplay = () => {
     reels.forEach((reel) => {
       const v = reel.querySelector('.reel-video');
@@ -243,4 +236,110 @@
     });
   };
   window.addEventListener('touchstart', unlockAutoplay, { once: true, passive: true });
+
+  /* ========================================================================
+     2. STATICS FILTERING + FULLSCREEN LIGHTBOX + HERO FAN TRIGGER
+     ======================================================================== */
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+  const staticCards = Array.from(document.querySelectorAll('.static-card'));
+  const fanTriggers = Array.from(document.querySelectorAll('[data-open-static]'));
+
+  const lb = document.getElementById('lightbox');
+  const lbBackdrop = document.getElementById('lightbox-backdrop');
+  const lbImg = document.getElementById('lb-img');
+  const lbBrand = document.getElementById('lb-brand');
+  const lbAngle = document.getElementById('lb-angle');
+  const lbCounter = document.getElementById('lb-counter');
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+
+  let currentLbList = staticCards;
+  let currentLbPos = 0;
+
+  function applyFilter(filter) {
+    filterBtns.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    staticCards.forEach((card) => {
+      const match =
+        filter === 'all' ||
+        (filter === 'story' ? card.dataset.fmt === 'story' : card.dataset.cat === filter);
+      card.classList.toggle('is-hidden', !match);
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+  });
+
+  function renderLightbox() {
+    const card = currentLbList[currentLbPos];
+    if (!card) return;
+    const img = card.querySelector('img');
+    const brand = card.querySelector('.static-brand')?.textContent || '';
+    const angle = card.querySelector('.static-angle')?.textContent || '';
+
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || brand;
+    lbBrand.textContent = brand;
+    lbAngle.textContent = angle;
+    lbCounter.textContent = `${currentLbPos + 1} / ${currentLbList.length}`;
+  }
+
+  function openLightbox(card, useAll = false) {
+    if (liveIndex !== -1) muteAll();
+    currentLbList = useAll
+      ? staticCards
+      : staticCards.filter((c) => !c.classList.contains('is-hidden'));
+    const idx = currentLbList.indexOf(card);
+    currentLbPos = idx >= 0 ? idx : 0;
+    renderLightbox();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function stepLightbox(delta) {
+    if (!currentLbList.length) return;
+    currentLbPos = (currentLbPos + delta + currentLbList.length) % currentLbList.length;
+    renderLightbox();
+  }
+
+  staticCards.forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card, false));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(card, false);
+      }
+    });
+  });
+
+  fanTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetIdx = btn.dataset.openStatic;
+      const targetCard = staticCards.find((c) => c.dataset.staticIdx === targetIdx);
+      if (targetCard) openLightbox(targetCard, true);
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+  if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+
+  window.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
 })();
