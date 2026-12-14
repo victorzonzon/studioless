@@ -1473,6 +1473,26 @@ button {
     padding: 54px 0;
   }
 
+  .filter-bar {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    padding: 6px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .statics-masonry {
     column-count: 2;
     column-gap: 12px;
