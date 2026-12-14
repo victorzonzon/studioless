@@ -36,6 +36,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -45,7 +46,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -95,7 +96,7 @@ button {
   top: -260px;
   left: 50%;
   transform: translateX(-50%);
-  width: 1180px;
+  width: min(1180px, 100vw);
   height: 620px;
   background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(244, 243, 236, 0.45) 55%, transparent 78%);
   pointer-events: none;
@@ -1436,6 +1437,7 @@ button {
 
   .hero {
     padding: 44px 0 24px;
+    overflow-x: clip;
   }
 
   .hero-title {
@@ -1463,10 +1465,14 @@ button {
   }
 
   .fan-card {
-    width: 112px;
+    width: 98px;
     border-radius: 16px;
     border-width: 2px;
-    margin: 0 -16px;
+    margin: 0 -17px;
+  }
+
+  .reel-rail {
+    margin-inline: -16px;
   }
 
   .section {
